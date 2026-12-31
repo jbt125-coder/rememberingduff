@@ -1,1 +1,700 @@
-doc
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f7c4ab">
+<meta property="og:title" content="Remembering David Anthony Tyler III">
+<meta property="og:description" content="Read stories about David, and share one of your own.">
+<title>Remembering David Anthony Tyler III</title>
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:#f1f7f6;color:#17393f;font:17px/1.6 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif}
+h1,h2,.serif{font-family:"Iowan Old Style",Palatino,"Palatino Linotype",Georgia,serif}
+h1,h2{font-weight:500;line-height:1.15;margin:0;text-wrap:balance}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #d9694a;outline-offset:2px}
+.hide{display:none !important}
+.wrap{max-width:640px;margin:0 auto;padding:0 22px}
+
+.shore{position:relative;height:370px;overflow:hidden;background:#f7c4ab}
+.shore > svg{position:absolute;left:50%;bottom:0;width:1200px;height:370px;margin-left:-600px;display:block}
+.portrait{position:absolute;left:50%;top:54px;width:224px;height:224px;margin-left:-112px;border-radius:50%;border:5px solid #fff6e6;object-fit:cover;background:#fff1d6;box-shadow:0 0 60px 18px rgba(255,240,205,.75)}
+.swim{position:absolute;left:0;top:0;right:0;bottom:0;overflow:hidden;pointer-events:none}
+.swimmer{overflow:visible;position:absolute;left:0;width:72px;height:36px;will-change:transform;-webkit-transform:translate3d(-120px,0,0);transform:translate3d(-120px,0,0)}
+#sw1{bottom:42px}
+#sw2{bottom:57px;width:60px;height:30px}
+.tweet{position:absolute;right:16px;bottom:92px;padding:5px 12px 6px;border-radius:14px;background:#fff;color:#17393f;font-size:16px;line-height:1.3;font-weight:700;font-style:italic;white-space:nowrap;opacity:0;-webkit-transform:translate3d(130px,0,0);transform:translate3d(130px,0,0);transition:transform .35s cubic-bezier(.2,1.3,.4,1),opacity .2s}
+.tweet:after{content:"";position:absolute;right:-13px;top:9px;border:7px solid transparent;border-left-color:#fff;border-right-width:0;border-left-width:14px}
+.tweet.on{opacity:1;-webkit-transform:none;transform:none}
+.head{text-align:center;padding-top:26px}
+h1{font-size:37px}
+.dates{margin:10px 0 0;font-size:18px;color:#3d666c}
+.line{margin:12px 0 0;font-size:20px;font-style:italic}
+.btn{display:inline-block;border:0;border-radius:999px;background:#1f5f68;color:#fff;padding:14px 28px;min-height:50px;font-weight:600;text-decoration:none}
+.btn:disabled{opacity:.55}
+.btn.soft{background:#d9eae8;color:#17393f}
+.btn.small{padding:9px 18px;min-height:44px;font-size:16px}
+.btn.del{background:none;color:#a53a22;padding-left:8px;padding-right:8px}
+.obit{padding:30px 0 6px;font-size:19px;line-height:1.7;white-space:pre-line;overflow-wrap:anywhere}
+#slides{margin:30px 0 0}
+.frame{position:relative;height:min(76vw,440px);border-radius:18px;overflow:hidden;background:#e3efee}
+.frame img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity 1s}
+.frame img.on{opacity:1}
+#slideCap{margin:12px 0 0;text-align:center;font-size:18px;font-style:italic;overflow-wrap:anywhere}
+.turn{display:flex;justify-content:center;align-items:center;gap:6px;margin-top:6px}
+.turn button{border:0;background:none;color:#1f5f68;min-width:48px;min-height:44px;padding:8px 12px;font-size:16px;font-weight:600}
+.cog{position:absolute;z-index:1;right:12px;top:calc(12px + env(safe-area-inset-top));width:44px;height:44px;padding:10px;border:0;border-radius:50%;background:rgba(255,255,255,.55);color:#17393f}
+.cog svg{display:block;width:24px;height:24px}
+.service{margin:22px 0 0;padding:20px 22px;background:#fde9dc;border-radius:16px;white-space:pre-line;overflow-wrap:anywhere}
+.service b{display:block;font-size:20px;font-weight:500;margin-bottom:4px}
+.cta{padding:28px 0 0;text-align:center}
+section h2{font-size:29px}
+#stories{padding-top:58px}
+.note{color:#3d666c;margin:8px 0 0}
+.story{background:#fff;border-radius:18px;margin-top:20px;overflow:hidden}
+.story img{display:block;width:100%;max-height:560px;object-fit:contain;background:#e3efee}
+.ph{height:220px;background:#e3efee}
+.story .in{padding:22px 22px 20px}
+.story .t{font-size:19px;line-height:1.65;white-space:pre-line;overflow-wrap:anywhere}
+.story .t.cut{display:-webkit-box;-webkit-line-clamp:12;-webkit-box-orient:vertical;overflow:hidden}
+.more{background:none;border:0;padding:10px 0;color:#1f5f68;font-weight:600;text-decoration:underline}
+.by{margin-top:14px;font-weight:600}
+.by span{display:block;font-weight:400;font-size:15px;color:#3d666c}
+
+#share{padding-top:60px}
+label{display:block;margin-top:20px;font-weight:600}
+label i{font-style:normal;font-weight:400;color:#3d666c}
+input[type=text],input[type=password],textarea{display:block;width:100%;margin-top:6px;padding:13px 14px;border:1.5px solid #9dbcbd;border-radius:12px;background:#fff;font-size:17px;font-weight:400;-webkit-appearance:none;appearance:none}
+textarea{min-height:190px;line-height:1.55;resize:vertical}
+.pic{margin-top:20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.pic img{width:84px;height:84px;object-fit:cover;border-radius:12px}
+.file{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.file:focus-visible + label{outline:3px solid #d9694a;outline-offset:2px}
+.pic label{margin:0}
+#pDesk .row{position:relative}
+.trap{position:absolute;left:-9999px}
+.msg{margin:16px 0 0;font-weight:600}
+.msg.bad{color:#a53a22}
+.thanks{background:#d9eae8;border-radius:18px;padding:26px 22px;margin-top:22px}
+footer{margin-top:70px;padding:0 0 46px;text-align:center}
+.wave{display:block;width:100%;height:26px;margin-bottom:22px}
+.link{background:none;border:0;padding:12px;color:#3d666c;text-decoration:underline;font-size:15px}
+
+#admin{position:fixed;left:0;top:0;right:0;bottom:0;background:#f1f7f6;overflow-y:auto;-webkit-overflow-scrolling:touch;z-index:5}
+.bar{position:sticky;top:0;z-index:2;background:#1f5f68;color:#fff;padding:12px 22px;padding-top:calc(12px + env(safe-area-inset-top))}
+.bar div{max-width:596px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;font-weight:600}
+.bar button{background:none;border:0;color:#fff;padding:10px 0 10px 16px;font-weight:600}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:20px}
+.tabs button{border:0;border-radius:12px;background:#d9eae8;padding:12px 4px;min-height:48px;font-weight:600;font-size:16px}
+.tabs button[aria-pressed=true]{background:#17393f;color:#fff}
+.edit{background:#fff;border-radius:18px;padding:4px 18px 18px;margin-top:20px}
+.edit img{display:block;max-width:100%;max-height:300px;border-radius:12px;margin-top:16px}
+.edit .d{font-size:15px;color:#3d666c;margin-top:14px}
+.edit textarea{min-height:150px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;align-items:center}
+#oObit{min-height:320px}
+#oService{min-height:110px}
+.pad{padding-bottom:80px}
+#aMsg:not(:empty){position:sticky;bottom:14px;z-index:1;padding:12px 16px;border-radius:12px;background:#fff;box-shadow:0 2px 14px rgba(23,57,63,.25)}
+@media (min-width:560px){.tabs{grid-template-columns:repeat(4,1fr)}}
+@media (min-width:700px){h1{font-size:50px}.shore,.shore > svg{height:420px}.portrait{top:66px;width:248px;height:248px;margin-left:-124px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.frame img{transition:none}}
+</style>
+</head>
+<body>
+
+<div class="shore">
+  <svg viewBox="0 0 1200 370" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9d0d6"/><stop offset=".5" stop-color="#f6dccb"/><stop offset="1" stop-color="#f5ab8c"/></linearGradient>
+      <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f8b93"/><stop offset="1" stop-color="#8fc3c3"/></linearGradient>
+      <radialGradient id="glow"><stop offset="0" stop-color="#fff3d2"/><stop offset="1" stop-color="#fff3d2" stop-opacity="0"/></radialGradient>
+    </defs>
+    <rect width="1200" height="240" fill="url(#sky)"/>
+    <circle cx="600" cy="225" r="230" fill="url(#glow)"/>
+    <circle id="sun" cx="600" cy="225" r="84" fill="#fff0c4"/>
+    <g fill="none" stroke="#3b6a71" stroke-width="3" stroke-linecap="round">
+      <path d="M428 72q13-11 22 0q9-11 22 0"/><path d="M476 54q11-9 19 0q8-9 19 0"/><path d="M518 40q9-8 16 0q7-8 16 0"/><path d="M556 30q8-7 13 0q6-7 13 0"/>
+    </g>
+    <rect y="235" width="1200" height="135" fill="url(#sea)"/>
+    <g fill="#fff0c4" opacity=".75">
+      <rect x="500" y="246" width="200" height="4" rx="2"/><rect x="528" y="262" width="150" height="4" rx="2"/><rect x="510" y="280" width="170" height="5" rx="2"/><rect x="556" y="299" width="104" height="5" rx="2"/>
+    </g>
+    <path d="M0 332q75-20 150 0t150 0t150 0t150 0t150 0t150 0t150 0t150 0V370H0z" fill="#c9e3e1"/>
+    <path d="M0 349q100-18 200 0t200 0t200 0t200 0t200 0t200 0V370H0z" fill="#f1f7f6"/>
+  </svg>
+  <img id="portrait" class="portrait hide" alt="">
+  <div class="swim" id="swim" aria-hidden="true">
+    <svg class="swimmer" id="sw2" viewBox="0 0 72 36">
+      <defs><clipPath id="air2"><rect x="-20" y="-20" width="120" height="43"/></clipPath></defs>
+      <g clip-path="url(#air2)">
+        <g fill="none" stroke="#17393f" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"><path class="arm" d="M45 21L48 11L57 5"/><path class="arm" d="M45 21L48 11L57 5"/></g>
+        <path d="M8 24Q24 17 40 17Q49 17 52 24z" fill="#17393f"/>
+        <circle cx="56" cy="18.5" r="5.6" fill="#17393f"/>
+      </g>
+      <g class="kick" fill="#ffffff"><circle cx="8" cy="19" r="2.2"/><circle cx="3" cy="15" r="1.6"/><circle cx="12" cy="14" r="1.5"/></g>
+      <path d="M0 24q6-3 12 0t12 0t12 0t12 0t12 0t12 0" fill="none" stroke="#e6f4f2" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+    <svg class="swimmer" id="sw1" viewBox="0 0 72 36">
+      <defs><clipPath id="air1"><rect x="-20" y="-20" width="120" height="43"/></clipPath></defs>
+      <g clip-path="url(#air1)">
+        <g fill="none" stroke="#17393f" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"><path class="arm" d="M45 21L48 11L57 5"/><path class="arm" d="M45 21L48 11L57 5"/></g>
+        <path d="M8 24Q24 17 40 17Q49 17 52 24z" fill="#17393f"/>
+        <circle cx="56" cy="18.5" r="5.6" fill="#17393f"/>
+      </g>
+      <g class="kick" fill="#ffffff"><circle cx="8" cy="19" r="2.2"/><circle cx="3" cy="15" r="1.6"/><circle cx="12" cy="14" r="1.5"/></g>
+      <path d="M0 24q6-3 12 0t12 0t12 0t12 0t12 0t12 0" fill="none" stroke="#e6f4f2" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+    <div class="tweet" id="tweet">Tweeeet!</div>
+  </div>
+  <button type="button" class="cog" id="cog" aria-label="Family editing">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2.3"/><path stroke-width="3.6" d="M12 5.5V2M12 22v-3.5M5.5 12H2M22 12h-3.5M7.4 7.4L4.9 4.9M19.1 19.1l-2.5-2.5M7.4 16.6l-2.5 2.5M19.1 4.9l-2.5 2.5"/></svg>
+  </button>
+</div>
+
+<main class="wrap">
+  <header class="head">
+    <h1 id="name">David Anthony Tyler III</h1>
+    <p class="dates" id="dates"></p>
+    <p class="line serif hide" id="line"></p>
+  </header>
+  <div id="slides" class="hide" role="group" aria-label="Photos">
+    <div class="frame" id="frame"></div>
+    <p class="serif hide" id="slideCap"></p>
+    <div class="turn" id="turn">
+      <button type="button" id="sPrev">Back</button>
+      <button type="button" id="sPause">Pause</button>
+      <button type="button" id="sNext">Next</button>
+    </div>
+  </div>
+  <div class="obit serif" id="obit"></div>
+  <div class="service hide" id="service"><b class="serif">Service</b><span id="serviceText"></span></div>
+  <div class="cta"><a class="btn" href="#share">Share a story</a></div>
+
+  <section id="stories">
+    <h2>Stories</h2>
+    <p class="note" id="storyNote">Loading stories...</p>
+    <div id="list"></div>
+  </section>
+
+  <section id="share">
+    <h2>Share a story</h2>
+    <form id="form" novalidate>
+      <p class="note">A favorite memory, something he said, something he taught you. The family reads each one before it appears here.</p>
+      <label>Your name<input type="text" id="fName" maxlength="80" autocomplete="name"></label>
+      <label>How you knew him <i>(optional)</i><input type="text" id="fRel" maxlength="100"></label>
+      <label>Your story<textarea id="fStory" maxlength="5000"></textarea></label>
+      <div class="trap" aria-hidden="true"><label>Website<input type="text" id="fWeb" tabindex="-1" autocomplete="off"></label></div>
+      <div class="pic">
+        <img id="fPrev" class="hide" alt="Your chosen photo">
+        <input class="file" type="file" id="fPic" accept="image/*"><label class="btn soft small" for="fPic" id="fPicL">Add a photo</label>
+        <button type="button" class="btn del small hide" id="fPicX">Remove</button>
+      </div>
+      <p class="msg" id="fMsg" role="status"></p>
+      <div class="row"><button class="btn" id="fGo" type="submit">Share story</button></div>
+    </form>
+    <div class="thanks hide" id="thanks" role="status">
+      <h2>Thank you</h2>
+      <p>Your story was sent to the family. It will appear here once they have read it.</p>
+      <button type="button" class="btn small" id="again">Share another</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <svg class="wave" viewBox="0 0 1200 26" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14q75-14 150 0t150 0t150 0t150 0t150 0t150 0t150 0t150 0" fill="none" stroke="#9dbcbd" stroke-width="2"/></svg>
+  <button type="button" class="link" id="signin">Family sign-in</button>
+</footer>
+
+<div id="admin" class="hide" role="dialog" aria-label="Family editing">
+  <div class="bar"><div><span>Family editing</span><button type="button" id="aClose">Done</button></div></div>
+  <div class="wrap pad">
+    <form id="login">
+      <label>Family passcode<input type="password" id="pass" autocapitalize="off" autocorrect="off" autocomplete="current-password"></label>
+      <div class="row"><button class="btn" type="submit" id="passGo">Sign in</button></div>
+    </form>
+    <div id="desk" class="hide">
+      <div class="tabs">
+        <button type="button" data-tab="wait" id="tWait">Waiting</button>
+        <button type="button" data-tab="live" id="tLive">On the page</button>
+        <button type="button" data-tab="pics" id="tPics">Photos</button>
+        <button type="button" data-tab="obit" id="tObit">Obituary</button>
+      </div>
+      <div id="aList"></div>
+      <div id="pDesk" class="hide">
+        <p class="note">These photos take turns near the top of the page. New photos appear as soon as they are added.</p>
+        <div class="row">
+          <input class="file" type="file" id="pPic" accept="image/*" multiple><label class="btn" for="pPic" style="margin:0">Add photos</label>
+          <button type="button" class="btn soft hide" id="pSave">Save captions</button>
+        </div>
+        <div id="pList"></div>
+      </div>
+      <form class="edit hide" id="oForm">
+        <label>Name<input type="text" id="oName" maxlength="120"></label>
+        <label>Born<input type="text" id="oBorn" maxlength="60"></label>
+        <label>Passed <i>(shown once you fill it in)</i><input type="text" id="oPassed" maxlength="60"></label>
+        <label>Short line under his name <i>(optional)</i><input type="text" id="oLine" maxlength="200"></label>
+        <div class="pic">
+          <img id="oPrev" class="hide" alt="His photo">
+          <input class="file" type="file" id="oPic" accept="image/*"><label class="btn soft small" for="oPic" id="oPicL">Add his photo</label>
+          <button type="button" class="btn del small hide" id="oPicX">Remove</button>
+        </div>
+        <label>Obituary<textarea id="oObit" maxlength="20000"></textarea></label>
+        <label>Service details <i>(optional)</i><textarea id="oService" maxlength="3000"></textarea></label>
+        <div class="row"><button class="btn" type="submit" id="oGo">Save obituary</button></div>
+      </form>
+    </div>
+    <p class="msg" id="aMsg" role="status"></p>
+  </div>
+</div>
+
+<script>
+/* ==== PASTE YOUR GOOGLE WEB APP LINK BETWEEN THE QUOTES ==== */
+var API_URL = "";
+/* =========================================================== */
+
+(function () {
+  "use strict";
+  var FALLBACK = {
+    name: "David Anthony Tyler III", born: "August 29, 1944", passed: "", line: "", service: "", photo: "",
+    obit: "David Anthony Tyler III was born on August 29, 1944.\n\nHe is survived by his loving wife, Barbara Tyler, and his two sons, David Tyler and Jesse Tyler."
+  };
+  var obit = FALLBACK, pass = "", adminStories = [], curTab = "wait", dirty = false;
+  var slides = [], pics = {}, adminPhotos = [], savedPhotos = "[]", uploading = false;
+  var SLIDE_SECONDS = 5;
+  var storyPic = "", mainPic = "", mainRemoved = false, mainSrc = "", storyId = newId();
+
+  function $(id) { return document.getElementById(id); }
+  function show(el, on) { if (on) { el.classList.remove("hide"); } else { el.classList.add("hide"); } }
+  function make(tag, cls, text) { var e = document.createElement(tag); if (cls) { e.className = cls; } if (text) { e.textContent = text; } return e; }
+  function store(k, v) { try { if (v === undefined) { return localStorage.getItem(k); } if (v === null) { localStorage.removeItem(k); } else { localStorage.setItem(k, v); } } catch (e) {} return null; }
+  function newId() { var s = "", i; for (i = 0; i < 20; i++) { s += "abcdefghijklmnopqrstuvwxyz0123456789".charAt(Math.floor(Math.random() * 36)); } return s; }
+  function say(el, text, bad) { el.textContent = text || ""; el.className = bad ? "msg bad" : "msg"; }
+
+  function call(body, query, done) {
+    if (!API_URL) { done({ ok: false, error: "This page is not connected to its Google Sheet yet." }); return; }
+    var x = new XMLHttpRequest(), over = false;
+    function end(r) { if (!over) { over = true; done(r); } }
+    x.open(body ? "POST" : "GET", API_URL + (query || ""), true);
+    x.timeout = 60000;
+    if (body) { x.setRequestHeader("Content-Type", "text/plain;charset=utf-8"); }
+    x.onload = function () {
+      var r; try { r = JSON.parse(x.responseText); } catch (e) { r = null; }
+      end(r || { ok: false, error: "The page could not reach its Google Sheet. Please try again." });
+    };
+    x.onerror = x.ontimeout = function () { end({ ok: false, error: "No connection. Please check your signal and try again." }); };
+    x.send(body ? JSON.stringify(body) : null);
+  }
+
+  /* ---- the public page ---- */
+  function drawObit(o) {
+    obit = o;
+    $("name").textContent = o.name;
+    document.title = "Remembering " + o.name;
+    $("dates").textContent = o.passed ? (o.born ? o.born + " \u2013 " + o.passed : o.passed) : (o.born ? "Born " + o.born : "");
+    $("line").textContent = o.line; show($("line"), !!o.line);
+    $("obit").textContent = o.obit;
+    $("serviceText").textContent = o.service; show($("service"), !!o.service);
+    if (!o.photo) { setPortrait(""); return; }
+    if (store("memPhotoId") === o.photo && store("memPhoto")) { setPortrait(store("memPhoto")); return; }
+    call(null, "?photo=main&v=" + encodeURIComponent(o.photo), function (r) {
+      if (r.ok && obit.photo === o.photo) { setPortrait(r.data); store("memPhoto", r.data); store("memPhotoId", o.photo); }
+    });
+  }
+  function setPortrait(src) {
+    mainSrc = src;
+    if (src) { $("portrait").src = src; $("portrait").alt = obit.name; }
+    show($("portrait"), !!src);
+    $("sun").style.display = src ? "none" : "";
+  }
+
+  var queue = [], busy = 0;
+  function pump() {
+    var j;
+    while (busy < 3 && queue.length) {
+      j = queue.shift(); busy++;
+      (function (job) { job(function () { busy--; pump(); }); }(j));
+    }
+  }
+  function lazy(holder, id, name) {
+    var watcher;
+    function go() {
+      queue.push(function (next) {
+        call(null, "?photo=" + encodeURIComponent(id), function (r) {
+          next();
+          if (!r.ok) { if (holder.parentNode) { holder.parentNode.removeChild(holder); } return; }
+          var im = make("img"); im.alt = "Photo shared by " + name; im.src = r.data;
+          if (holder.parentNode) { holder.parentNode.replaceChild(im, holder); }
+        });
+      });
+      pump();
+    }
+    if (!window.IntersectionObserver) { go(); return; }
+    watcher = new IntersectionObserver(function (en) {
+      var i; for (i = 0; i < en.length; i++) { if (en[i].isIntersecting) { watcher.disconnect(); go(); return; } }
+    }, { rootMargin: "600px" });
+    watcher.observe(holder);
+  }
+  function drawStories(list) {
+    var box = $("list"); box.textContent = "";
+    show($("storyNote"), !list.length);
+    $("storyNote").textContent = "No stories yet. Yours can be the first.";
+    list.forEach(function (s) {
+      var card = make("article", "story"), inn = make("div", "in"), t = make("div", "t serif cut", s.story), by, m, ph;
+      if (s.photo) { ph = make("div", "ph"); card.appendChild(ph); }
+      inn.appendChild(t);
+      by = make("div", "by", s.name);
+      by.appendChild(make("span", "", (s.relation ? s.relation + ", " : "") + s.date));
+      inn.appendChild(by); card.appendChild(inn); box.appendChild(card);
+      if (ph) { lazy(ph, s.id, s.name); }
+      if (t.scrollHeight > t.clientHeight + 4) {
+        m = make("button", "more", "Read the whole story"); m.type = "button";
+        m.onclick = function () { t.classList.remove("cut"); inn.removeChild(m); };
+        inn.insertBefore(m, by);
+      } else { t.classList.remove("cut"); }
+    });
+  }
+  function load() {
+    var saved = null;
+    try { saved = JSON.parse(store("memPage") || "null"); } catch (e) {}
+    if (saved) { drawObit(saved.obituary); drawStories(saved.stories); drawSlides(saved.photos); }
+    else if (!API_URL) { drawObit(FALLBACK); }
+    call(null, "?t=" + new Date().getTime(), function (r) {
+      if (r.ok) { drawObit(r.obituary); drawStories(r.stories); drawSlides(r.photos); store("memPage", JSON.stringify({ obituary: r.obituary, stories: r.stories, photos: r.photos })); return; }
+      if (!saved) { drawObit(FALLBACK); $("storyNote").textContent = API_URL ? "Stories could not load. Please refresh the page to try again." : "Stories will open here soon."; }
+    });
+  }
+
+  /* ---- the changing photo ---- */
+  function getPic(id, done) {
+    if (pics[id]) { done(pics[id]); return; }
+    queue.push(function (next) {
+      if (pics[id]) { next(); done(pics[id]); return; }
+      call(null, "?photo=" + encodeURIComponent(id), function (r) {
+        next(); if (r.ok) { pics[id] = r.data; }
+        done(r.ok ? r.data : "");
+      });
+    });
+    pump();
+  }
+  var at = -1, paused = false, timer = 0, turnNo = 0;
+  function drawSlides(list) {
+    list = list || [];
+    if (JSON.stringify(list) === JSON.stringify(slides)) { return; }
+    slides = list; at = -1; turnNo++; clearTimeout(timer);
+    $("frame").textContent = ""; $("slideCap").textContent = ""; show($("slideCap"), false);
+    show($("slides"), !!slides.length); show($("turn"), slides.length > 1);
+    if (slides.length) { showSlide(0, 1, 0); }
+  }
+  function wait() {
+    clearTimeout(timer);
+    if (paused || slides.length < 2) { return; }
+    timer = setTimeout(function () {
+      if (document.hidden) { wait(); } else { showSlide(at + 1, 1, 0); }
+    }, SLIDE_SECONDS * 1000);
+  }
+  /* A photo that will not load is passed over; after a full round of failures it tries again later. */
+  function showSlide(i, dir, misses) {
+    var n = slides.length, mine = ++turnNo, s;
+    clearTimeout(timer);
+    i = (i + n) % n; s = slides[i];
+    function skip() {
+      if (mine !== turnNo) { return; }
+      if (misses + 1 < n) { showSlide(i + dir, dir, misses + 1); } else { wait(); }
+    }
+    getPic(s.id, function (src) {
+      if (mine !== turnNo) { return; }
+      if (!src) { skip(); return; }
+      var im = make("img"), old = $("frame").querySelectorAll("img");
+      im.alt = s.caption || "Photo of " + obit.name;
+      im.onerror = skip;
+      im.onload = function () {
+        if (mine !== turnNo) { return; }
+        $("frame").appendChild(im); im.offsetWidth; im.className = "on"; at = i;
+        [].forEach.call(old, function (o) {
+          o.className = ""; o.alt = "";
+          setTimeout(function () { if (o.parentNode) { o.parentNode.removeChild(o); } }, 1100);
+        });
+        $("slideCap").textContent = s.caption; show($("slideCap"), !!s.caption);
+        if (n > 1) { getPic(slides[(i + 1) % n].id, function () {}); }
+        wait();
+      };
+      im.src = src;
+    });
+  }
+  $("sPrev").onclick = function () { showSlide(at - 1, -1, 0); };
+  $("sNext").onclick = function () { showSlide(at + 1, 1, 0); };
+  $("sPause").onclick = function () { paused = !paused; this.textContent = paused ? "Play" : "Pause"; wait(); };
+
+  /* ---- photos: shrink before sending ---- */
+  function shrink(file, done) {
+    var url = URL.createObjectURL(file), im = new Image();
+    im.onload = function () {
+      var k = Math.min(1, 1200 / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement("canvas"), g;
+      c.width = Math.max(1, Math.round(im.naturalWidth * k)); c.height = Math.max(1, Math.round(im.naturalHeight * k));
+      g = c.getContext("2d"); g.fillStyle = "#ffffff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url); done(c.toDataURL("image/jpeg", 0.8));
+    };
+    im.onerror = function () { URL.revokeObjectURL(url); done(""); };
+    im.src = url;
+  }
+  function picker(input, prev, lab, x, empty, msg, set) {
+    $(input).onchange = function () {
+      var f = this.files[0]; this.value = "";
+      if (!f) { return; }
+      shrink(f, function (d) {
+        if (!d) { say($(msg), "That photo could not be opened. Please try a different one.", true); return; }
+        say($(msg), ""); set(d); pic(prev, lab, x, d, empty);
+      });
+    };
+    $(x).onclick = function () { set(""); pic(prev, lab, x, "", empty); };
+  }
+  function pic(prev, lab, x, d, empty) {
+    if (d) { $(prev).src = d; }
+    show($(prev), !!d); show($(x), !!d); $(lab).textContent = d ? "Change photo" : empty;
+  }
+  picker("fPic", "fPrev", "fPicL", "fPicX", "Add a photo", "fMsg", function (d) { storyPic = d; });
+  picker("oPic", "oPrev", "oPicL", "oPicX", "Add his photo", "aMsg", function (d) { mainPic = d; mainRemoved = !d; dirty = true; });
+
+  /* ---- sharing a story ---- */
+  function draft() { store("memDraft", JSON.stringify([$("fName").value, $("fRel").value, $("fStory").value])); }
+  (function () { var d; try { d = JSON.parse(store("memDraft") || "null"); } catch (e) {} if (d) { $("fName").value = d[0]; $("fRel").value = d[1]; $("fStory").value = d[2]; } }());
+  $("form").oninput = draft;
+  $("form").onsubmit = function (e) {
+    e.preventDefault();
+    var n = $("fName").value.trim(), s = $("fStory").value.trim();
+    if (!n) { say($("fMsg"), "Please add your name.", true); $("fName").focus(); return; }
+    if (!s) { say($("fMsg"), "Please write your story first.", true); $("fStory").focus(); return; }
+    $("fGo").disabled = true; say($("fMsg"), "Sending...");
+    call({ action: "submit", id: storyId, name: n, relation: $("fRel").value, story: s, photo: storyPic, website: $("fWeb").value }, "", function (r) {
+      $("fGo").disabled = false;
+      if (!r.ok) { say($("fMsg"), r.error + " Your story is still here.", true); return; }
+      say($("fMsg"), ""); store("memDraft", null); storyId = newId(); storyPic = ""; $("fStory").value = "";
+      pic("fPrev", "fPicL", "fPicX", "", "Add a photo");
+      show($("form"), false); show($("thanks"), true); $("thanks").scrollIntoView({ block: "center" });
+    });
+  };
+  $("again").onclick = function () { show($("thanks"), false); show($("form"), true); };
+
+  /* ---- family editing ---- */
+  function note(t, bad) { say($("aMsg"), t, bad); }
+  $("cog").onclick = $("signin").onclick = function () {
+    show($("admin"), true); document.body.style.overflow = "hidden"; note("");
+    if (pass) { refresh(); } else { $("pass").focus(); }
+  };
+  $("aClose").onclick = function () {
+    if (uploading) { note("Your photos are still being added. One moment, please."); return; }
+    if (dirty && !window.confirm("You have changes that are not saved. Leave without saving?")) { return; }
+    dirty = false; show($("admin"), false); document.body.style.overflow = ""; load();
+  };
+  $("login").onsubmit = function (e) { e.preventDefault(); pass = $("pass").value.trim(); $("passGo").disabled = true; refresh(); };
+  function refresh() {
+    note("Loading...");
+    call({ action: "list", pass: pass }, "", function (r) {
+      $("passGo").disabled = false;
+      if (!r.ok) { if (r.auth) { pass = ""; show($("login"), true); show($("desk"), false); } note(r.error, true); return; }
+      note(""); $("pass").value = ""; show($("login"), false); show($("desk"), true);
+      adminStories = r.stories; keepPhotos(r.photos); fillObit(r.obituary); openTab(curTab);
+    });
+  }
+  function fillObit(o) {
+    drawObit(o);
+    $("oName").value = o.name; $("oBorn").value = o.born; $("oPassed").value = o.passed; $("oLine").value = o.line;
+    $("oObit").value = o.obit; $("oService").value = o.service;
+    mainPic = ""; mainRemoved = false; dirty = false;
+    pic("oPrev", "oPicL", "oPicX", o.photo ? mainSrc : "", "Add his photo");
+    if (o.photo && !mainSrc) { $("oPicL").textContent = "Change photo"; show($("oPicX"), true); }
+  }
+  function openTab(t) {
+    var w = 0; curTab = t;
+    adminStories.forEach(function (s) { if (!s.approved) { w++; } });
+    $("tWait").textContent = "Waiting (" + w + ")";
+    [["wait", "tWait"], ["live", "tLive"], ["pics", "tPics"], ["obit", "tObit"]].forEach(function (p) { $(p[1]).setAttribute("aria-pressed", p[0] === t ? "true" : "false"); });
+    show($("oForm"), t === "obit"); show($("pDesk"), t === "pics"); show($("aList"), t === "wait" || t === "live");
+    if (t === "pics") { drawPhotos(); } else if (t !== "obit") { drawAdmin(t === "live"); }
+  }
+  ["tWait", "tLive", "tPics", "tObit"].forEach(function (id) {
+    $(id).onclick = function () {
+      var t = this.getAttribute("data-tab");
+      if (t === curTab || uploading) { return; }
+      if (dirty) { if (!window.confirm("You have changes that are not saved. Leave without saving?")) { return; } fillObit(obit); adminPhotos = JSON.parse(savedPhotos); }
+      note(""); openTab(t);
+    };
+  });
+  function field(box, label, val, tag, max) {
+    var l = make("label", "", label), i = make(tag); if (tag === "input") { i.type = "text"; }
+    i.maxLength = max; i.value = val; i.oninput = function () { dirty = true; }; l.appendChild(i); box.appendChild(l); return i;
+  }
+  function drawAdmin(live) {
+    var box = $("aList"), n = 0; box.textContent = "";
+    adminStories.forEach(function (s) {
+      if (s.approved !== live) { return; } n++;
+      var c = make("div", "edit"), row = make("div", "row"), nm, rel, st, im, b1, b2, b3;
+      c.appendChild(make("div", "d", "Sent " + s.date));
+      if (s.photoId) {
+        im = make("img"); im.alt = "Photo from " + s.name; c.appendChild(im);
+        if (s.src) { im.src = s.src; } else { call({ action: "photo", pass: pass, id: s.id }, "", function (r) { if (r.ok) { s.src = r.data; im.src = r.data; } }); }
+      }
+      nm = field(c, "Name", s.name, "input", 80); rel = field(c, "How they knew him", s.relation, "input", 100); st = field(c, "Story", s.story, "textarea", 20000);
+      function send(ok, words) {
+        lock(true); note("Saving...");
+        call({ action: "saveStory", pass: pass, id: s.id, name: nm.value, relation: rel.value, story: st.value, approved: ok }, "", function (r) {
+          lock(false); if (!r.ok) { note(r.error, true); return; }
+          s.name = nm.value.trim(); s.relation = rel.value.trim(); s.story = st.value.trim(); s.approved = ok; dirty = false;
+          note(words); openTab(curTab);
+        });
+      }
+      function lock(on) { [b1, b2, b3].forEach(function (b) { b.disabled = on; }); }
+      b1 = make("button", "btn small", live ? "Save changes" : "Approve"); b1.type = "button";
+      b1.onclick = function () { send(true, live ? "Saved." : "Approved. It is on the page now."); };
+      b2 = make("button", "btn soft small", live ? "Take off page" : "Save for later"); b2.type = "button";
+      b2.onclick = function () { send(false, live ? "Taken off the page. It is under Waiting." : "Saved. Still waiting."); };
+      b3 = make("button", "btn del small", "Delete"); b3.type = "button";
+      b3.onclick = function () {
+        if (!window.confirm("Delete this story from " + s.name + " for good?")) { return; }
+        lock(true); note("Deleting...");
+        call({ action: "deleteStory", pass: pass, id: s.id }, "", function (r) {
+          lock(false); if (!r.ok) { note(r.error, true); return; }
+          adminStories.splice(adminStories.indexOf(s), 1); dirty = false; note("Deleted."); openTab(curTab);
+        });
+      };
+      row.appendChild(b1); row.appendChild(b2); row.appendChild(b3); c.appendChild(row); box.appendChild(c);
+    });
+    if (!n) { box.appendChild(make("p", "note", live ? "No stories are on the page yet." : "Nothing is waiting for approval.")); }
+  }
+  /* ---- family editing: the changing photos ---- */
+  function keepPhotos(list) { adminPhotos = list || []; savedPhotos = JSON.stringify(adminPhotos); }
+  function lockPhotos(on) {
+    [].forEach.call($("pDesk").querySelectorAll("button,input"), function (b) { b.disabled = on; });
+    if (!on) { drawPhotos(); }
+  }
+  function savePhotos(words) {
+    lockPhotos(true); note("Saving...");
+    call({ action: "savePhotos", pass: pass, photos: adminPhotos }, "", function (r) {
+      if (r.ok) { keepPhotos(r.photos); dirty = false; }
+      lockPhotos(false); note(r.ok ? words : r.error, !r.ok);
+    });
+  }
+  function drawPhotos() {
+    var box = $("pList"); box.textContent = "";
+    show($("pSave"), !!adminPhotos.length);
+    adminPhotos.forEach(function (p, i) {
+      var c = make("div", "edit"), im = make("img"), row = make("div", "row"), cap;
+      im.alt = p.caption || "Photo " + (i + 1); c.appendChild(im);
+      getPic(p.id, function (d) { if (d) { im.src = d; } });
+      cap = field(c, "Caption (optional)", p.caption, "input", 200);
+      cap.oninput = function () { p.caption = cap.value; dirty = true; };
+      function button(cls, words, go) { var b = make("button", "btn small " + cls, words); b.type = "button"; b.onclick = go; row.appendChild(b); }
+      function move(by) { adminPhotos.splice(i, 1); adminPhotos.splice(i + by, 0, p); savePhotos("Moved."); }
+      if (i > 0) { button("soft", "Move up", function () { move(-1); }); }
+      if (i < adminPhotos.length - 1) { button("soft", "Move down", function () { move(1); }); }
+      button("del", "Delete", function () {
+        if (!window.confirm("Delete this photo from the page?")) { return; }
+        lockPhotos(true); note("Deleting...");
+        call({ action: "deletePhoto", pass: pass, id: p.id }, "", function (r) {
+          if (r.ok) { adminPhotos.splice(i, 1); savedPhotos = JSON.stringify(r.photos); }
+          lockPhotos(false); note(r.ok ? "Deleted." : r.error, !r.ok);
+        });
+      });
+      c.appendChild(row); box.appendChild(c);
+    });
+    if (!adminPhotos.length) { box.appendChild(make("p", "note", "No photos yet. You can choose several at once.")); }
+  }
+  $("pSave").onclick = function () { savePhotos("Saved. The page is updated."); };
+  $("pPic").onchange = function () {
+    var files = [].slice.call(this.files), total = files.length, done = 0, added = 0, bad = 0, stop = "";
+    this.value = "";
+    if (!total) { return; }
+    uploading = true; lockPhotos(true);
+    function next() {
+      if (stop || done === total) {
+        uploading = false; lockPhotos(false);
+        note((added ? added + (added === 1 ? " photo" : " photos") + " added. " : "") +
+          (bad ? bad + (bad === 1 ? " photo" : " photos") + " could not be opened. Please try a JPG copy. " : "") + stop, !!(bad || stop));
+        return;
+      }
+      note("Adding photo " + (done + 1) + " of " + total + "...");
+      shrink(files[done], function (d) {
+        done++;
+        if (!d) { bad++; next(); return; }
+        var id = newId();
+        call({ action: "addPhoto", pass: pass, id: id, photo: d }, "", function (r) {
+          if (r.ok) { pics[id] = d; adminPhotos.push({ id: id, caption: "" }); savedPhotos = JSON.stringify(r.photos); added++; }
+          else { stop = r.error; }
+          next();
+        });
+      });
+    }
+    next();
+  };
+  $("oForm").oninput = function () { dirty = true; };
+  $("oForm").onsubmit = function (e) {
+    e.preventDefault(); $("oGo").disabled = true; note("Saving...");
+    call({ action: "saveObit", pass: pass, photo: mainPic, removePhoto: mainRemoved, obituary: {
+      name: $("oName").value, born: $("oBorn").value, passed: $("oPassed").value, line: $("oLine").value, obit: $("oObit").value, service: $("oService").value
+    } }, "", function (r) {
+      $("oGo").disabled = false;
+      if (!r.ok) { note(r.error, true); return; }
+      if (mainPic) { store("memPhoto", mainPic); store("memPhotoId", r.obituary.photo); mainSrc = mainPic; }
+      fillObit(r.obituary); note("Saved. The page is updated.");
+    });
+  };
+
+  /* ---- swimmers: easy pace, whistle, then a sprint ---- */
+  (function () {
+    var EASY = 34, FAST = 135, REST = 2.5;
+    var sea = $("swim"), tweet = $("tweet"), team = [], pair = false, blown = 0, speed = EASY, rest = 0, last = 0, seen = true;
+    function swimmer(id, gap, beat) {
+      var el = $(id);
+      return { el: el, arms: el.querySelectorAll(".arm"), kick: el.querySelector(".kick"), gap: gap, beat: beat, x: 0, turn: beat * 100, on: true };
+    }
+    team = [swimmer("sw1", 0, 1), swimmer("sw2", 74, 1.12)];
+    function place(s) {
+      var t = "translate3d(" + s.x.toFixed(1) + "px,0,0)";
+      s.el.style.webkitTransform = t; s.el.style.transform = t;
+      s.arms[0].setAttribute("transform", "rotate(" + (s.turn % 360).toFixed(1) + " 45 21)");
+      s.arms[1].setAttribute("transform", "rotate(" + ((s.turn + 180) % 360).toFixed(1) + " 45 21)");
+      s.kick.setAttribute("transform", "translate(0 " + (Math.sin(s.turn / 14) * 2.5).toFixed(1) + ")");
+    }
+    function start() {
+      blown = 0; speed = EASY; rest = 0;
+      team.forEach(function (s, i) { s.on = i === 0 || pair; s.x = -76 - s.gap; place(s); });
+      pair = !pair;
+    }
+    function step(now) {
+      window.requestAnimationFrame(step);
+      var dt = Math.min(0.05, (now - last) / 1000), w = sea.clientWidth, out = true;
+      last = now;
+      if (!seen) { return; }
+      if (rest > 0) { rest -= dt; if (rest <= 0) { start(); } return; }
+      if (!blown && team[0].x > w * 0.3) { blown = 0.001; }
+      if (blown) {
+        blown += dt;
+        tweet.className = blown < 1.7 ? "tweet on" : "tweet";
+        if (blown > 0.45) { speed += (FAST - speed) * Math.min(1, dt * 2.2); }
+      }
+      team.forEach(function (s) {
+        if (!s.on) { return; }
+        s.x += speed * s.beat * dt;
+        s.turn += (110 + speed * 4.2) * s.beat * dt;
+        if (s.x < w + 10) { out = false; }
+        place(s);
+      });
+      if (out) { tweet.className = "tweet"; rest = REST; }
+    }
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      team[0].x = sea.clientWidth * 0.3; team[0].turn = 0; place(team[0]); return;
+    }
+    if (window.IntersectionObserver) { new IntersectionObserver(function (en) { seen = en[en.length - 1].isIntersecting; }).observe(sea); }
+    pair = true; start(); window.requestAnimationFrame(step);
+  }());
+
+  load();
+}());
+</script>
+</body>
+</html>
