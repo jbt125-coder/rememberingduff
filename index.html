@@ -48,6 +48,10 @@ h1{font-size:37px}
 .turn{display:flex;justify-content:center;align-items:center;gap:6px;margin-top:6px}
 .turn button{border:0;background:none;color:#1f5f68;min-width:48px;min-height:44px;padding:8px 12px;font-size:16px;font-weight:600}
 .cog{position:absolute;z-index:1;right:12px;top:calc(12px + env(safe-area-inset-top));width:44px;height:44px;padding:10px;border:0;border-radius:50%;background:rgba(255,255,255,.55);color:#17393f}
+.cog.sound{top:calc(64px + env(safe-area-inset-top))}
+#ready{position:fixed;left:0;top:0;right:0;bottom:0;z-index:6;display:flex;padding:22px;background:rgba(23,57,63,.6);overflow-y:auto}
+#ready div{margin:auto;max-width:420px;padding:32px 26px 28px;border-radius:18px;background:#f1f7f6;text-align:center}
+#ready p{margin:0 0 24px;font-size:25px;line-height:1.35;text-wrap:balance}
 .cog svg{display:block;width:24px;height:24px}
 .service{margin:22px 0 0;padding:20px 22px;background:#fde9dc;border-radius:16px;white-space:pre-line;overflow-wrap:anywhere}
 .service b{display:block;font-size:20px;font-weight:500;margin-bottom:4px}
@@ -154,6 +158,9 @@ footer{margin-top:70px;padding:0 0 46px;text-align:center}
   <button type="button" class="cog" id="cog" aria-label="Family editing">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2.3"/><path stroke-width="3.6" d="M12 5.5V2M12 22v-3.5M5.5 12H2M22 12h-3.5M7.4 7.4L4.9 4.9M19.1 19.1l-2.5-2.5M7.4 16.6l-2.5 2.5M19.1 4.9l-2.5 2.5"/></svg>
   </button>
+  <button type="button" class="cog sound hide" id="sound">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" d="M3 9.5h4l5-4.5v14l-5-4.5H3z"/><path id="sndOn" d="M15.5 9q2.5 3 0 6M18.5 6.5q5 5.5 0 11"/><path id="sndOff" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
+  </button>
 </div>
 
 <main class="wrap">
@@ -209,6 +216,13 @@ footer{margin-top:70px;padding:0 0 46px;text-align:center}
   <svg class="wave" viewBox="0 0 1200 26" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14q75-14 150 0t150 0t150 0t150 0t150 0t150 0t150 0t150 0" fill="none" stroke="#9dbcbd" stroke-width="2"/></svg>
   <button type="button" class="link" id="signin">Family sign-in</button>
 </footer>
+
+<div id="ready" class="hide" role="dialog" aria-modal="true" aria-labelledby="readyText">
+  <div>
+    <p class="serif" id="readyText">Did you already finish your 20 Swim, 20 Kick, and 20 Pull?</p>
+    <button type="button" class="btn" id="readyGo">If so click here to get started...</button>
+  </div>
+</div>
 
 <div id="admin" class="hide" role="dialog" aria-label="Family editing">
   <div class="bar"><div><span>Family editing</span><button type="button" id="aClose">Done</button></div></div>
@@ -644,10 +658,44 @@ var API_URL = "";
     });
   };
 
+  /* ---- the whistle, made here so no sound file is needed ---- */
+  var audio = null, muted = store("memMuted") === "1";
+  function whistle(ctx) {
+    var t = ctx.currentTime + 0.02, end = t + 1.1, out = ctx.createGain(), trill = ctx.createGain(), pea = ctx.createOscillator(), shake = ctx.createGain(), bend = ctx.createGain();
+    out.gain.setValueAtTime(0, t); out.gain.linearRampToValueAtTime(0.75, t + 0.03);
+    out.gain.setValueAtTime(0.75, end - 0.12); out.gain.linearRampToValueAtTime(0, end);
+    trill.gain.value = 0.65; shake.gain.value = 0.35; bend.gain.value = 90;
+    pea.frequency.value = 32; pea.connect(shake); shake.connect(trill.gain); pea.connect(bend);
+    [[2350, 0.5], [2790, 0.38], [5140, 0.1]].forEach(function (n) {
+      var o = ctx.createOscillator(), g = ctx.createGain();
+      o.frequency.setValueAtTime(n[0] * 0.88, t); o.frequency.linearRampToValueAtTime(n[0], t + 0.06);
+      bend.connect(o.frequency); g.gain.value = n[1]; o.connect(g); g.connect(trill); o.start(t); o.stop(end);
+    });
+    trill.connect(out); out.connect(ctx.destination); pea.start(t); pea.stop(end);
+  }
+  function blow() {
+    if (!audio || muted || !$("admin").classList.contains("hide")) { return; }
+    if (audio.state === "running") { whistle(audio); } else { audio.resume().then(function () { whistle(audio); }, function () {}); }
+  }
+  function drawSound() {
+    $("sound").setAttribute("aria-label", muted ? "Turn whistle on" : "Turn whistle off");
+    $("sndOn").style.display = muted ? "none" : ""; $("sndOff").style.display = muted ? "" : "none";
+  }
+  function wakeAudio() {
+    var A = window.AudioContext || window.webkitAudioContext;
+    if (!audio && A) { try { audio = new A(); } catch (e) {} }
+    if (audio && audio.state !== "running") { audio.resume(); }
+    show($("sound"), !!audio); drawSound();
+  }
+  $("sound").onclick = function () {
+    muted = !muted; store("memMuted", muted ? "1" : null); drawSound();
+    if (muted) { audio.suspend(); } else { blow(); }
+  };
+
   /* ---- swimmers: easy pace, whistle, then a sprint ---- */
   (function () {
     var EASY = 34, FAST = 135, REST = 2.5;
-    var sea = $("swim"), tweet = $("tweet"), team = [], pair = false, blown = 0, speed = EASY, rest = 0, last = 0, seen = true;
+    var sea = $("swim"), tweet = $("tweet"), team = [], pair = false, blown = 0, speed = EASY, rest = 0, last = 0, seen = true, held = true;
     function swimmer(id, gap, beat) {
       var el = $(id);
       return { el: el, arms: el.querySelectorAll(".arm"), kick: el.querySelector(".kick"), gap: gap, beat: beat, x: 0, turn: beat * 100, on: true };
@@ -669,9 +717,9 @@ var API_URL = "";
       window.requestAnimationFrame(step);
       var dt = Math.min(0.05, (now - last) / 1000), w = sea.clientWidth, out = true;
       last = now;
-      if (!seen) { return; }
+      if (!seen || held) { return; }
       if (rest > 0) { rest -= dt; if (rest <= 0) { start(); } return; }
-      if (!blown && team[0].x > w * 0.3) { blown = 0.001; }
+      if (!blown && team[0].x > w * 0.3) { blown = 0.001; blow(); }
       if (blown) {
         blown += dt;
         tweet.className = blown < 1.7 ? "tweet on" : "tweet";
@@ -686,8 +734,23 @@ var API_URL = "";
       });
       if (out) { tweet.className = "tweet"; rest = REST; }
     }
+    /* The opening question. Its button also lets the browser play sound. */
+    var still = false;
+    function begin(sound) {
+      show($("ready"), false); document.body.style.overflow = ""; document.removeEventListener("keydown", keys);
+      held = false;
+      if (sound) { wakeAudio(); }
+      if (still) { blow(); return; }
+      team.forEach(function (s) { s.x = sea.clientWidth * 0.3 - 20 - s.gap; place(s); });
+    }
+    function keys(e) {
+      if (e.key === "Escape") { begin(false); } else if (e.key === "Tab") { e.preventDefault(); $("readyGo").focus(); }
+    }
+    $("readyGo").onclick = function () { begin(true); };
+    document.addEventListener("keydown", keys);
+    show($("ready"), true); document.body.style.overflow = "hidden"; $("readyGo").focus();
     if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      team[0].x = sea.clientWidth * 0.3; team[0].turn = 0; place(team[0]); return;
+      still = true; team[0].x = sea.clientWidth * 0.3; team[0].turn = 0; place(team[0]); return;
     }
     if (window.IntersectionObserver) { new IntersectionObserver(function (en) { seen = en[en.length - 1].isIntersecting; }).observe(sea); }
     pair = true; start(); window.requestAnimationFrame(step);
