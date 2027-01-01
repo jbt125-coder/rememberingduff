@@ -680,7 +680,7 @@ var API_URL = "https://script.google.com/macros/s/AKfycbyydaa4ABJEK-vzY7J_Ls6Kur
   };
 
   /* ---- the whistle, made here so no sound file is needed ---- */
-  var audio = null, muted = store("memMuted") === "1";
+  var audio = null, whistled = false, muted = store("memMuted") === "1";
   function whistle(ctx) {
     var t = ctx.currentTime + 0.02, end = t + 0.95, rate = ctx.sampleRate, i;
     var out = ctx.createGain(), mouth = ctx.createGain(), echo = ctx.createConvolver(), wet = ctx.createGain();
@@ -708,7 +708,8 @@ var API_URL = "https://script.google.com/macros/s/AKfycbyydaa4ABJEK-vzY7J_Ls6Kur
     mouth.connect(out); mouth.connect(echo); echo.connect(wet); wet.connect(out); out.connect(ctx.destination);
   }
   function blow() {
-    if (!audio || muted || !$("admin").classList.contains("hide")) { return; }
+    if (!audio || muted || whistled || !$("admin").classList.contains("hide")) { return; }
+    whistled = true; /* once each time the page is opened */
     if (audio.state === "running") { whistle(audio); } else { audio.resume().then(function () { whistle(audio); }, function () {}); }
   }
   function drawSound() {
