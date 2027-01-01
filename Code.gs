@@ -3,7 +3,7 @@
    it lives in Project Settings > Script properties, as PASSCODE. */
 
 var TABS = {
-  story: { name: 'Memorial Stories', head: ['id', 'date', 'name', 'relation', 'story', 'approved', 'file'] },
+  story: { name: 'Memorial Stories', head: ['id', 'date', 'name', 'relation', 'story', 'approved', 'file', 'family', 'order'] },
   photo: { name: 'Memorial Photos', head: ['id', 'caption', 'file'] },
   obit: { name: 'Memorial Obituary', head: ['field', 'value'] }
 };
@@ -17,6 +17,8 @@ var MAX_WAITING = 300;
 /* Run this once from the editor. It creates the sheet, its tabs and the photo folder. */
 function setup() {
   tab_('story'); tab_('photo'); tab_('obit'); folder_();
+  Logger.log('Your Sheet: ' + book_().getUrl());
+  Logger.log('New stories will be emailed to ' + Session.getEffectiveUser().getEmail());
   if (!prop_('PASSCODE')) { throw new Error('Almost done: add PASSCODE under Project Settings > Script properties.'); }
 }
 
@@ -31,8 +33,10 @@ function doGet(e) {
     }
     return {
       ok: true, obituary: obit_(), photos: photos_(),
-      stories: rows_('story').filter(function (s) { return s.approved === 'yes'; }).reverse().map(function (s) {
-        return { id: s.id, name: s.name, relation: s.relation, story: s.story, date: s.date, photo: !!s.file };
+      stories: rows_('story').filter(function (s) { return s.approved === 'yes'; }).reverse().map(function (s, i) { s.n = i; return s; }).sort(function (a, b) {
+        return rank_(a) - rank_(b) || a.n - b.n;
+      }).map(function (s) {
+        return { id: s.id, name: s.name, relation: s.relation, story: s.story, date: s.date, photo: !!s.file, family: s.family === 'yes' };
       })
     };
   });
@@ -68,6 +72,11 @@ function submit_(b) {
     id: id, date: Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'MMMM d, yyyy'),
     name: name, relation: clean_(b.relation, 100), story: story, approved: 'no', file: b.photo ? keep_(b.photo, 'story-' + id) : ''
   });
+  try {
+    MailApp.sendEmail(Session.getEffectiveUser().getEmail(), 'New story about Dad from ' + name.replace(/\s+/g, ' '),
+      name + ' wrote:\n\n' + story + (b.photo ? '\n\n(They added a photo.)' : '') +
+      '\n\nIt is waiting for your approval. Press the cog at the top right of the page to read it there.');
+  } catch (err) { console.error(err); }
   return { ok: true };
 }
 
@@ -77,7 +86,7 @@ var FAMILY = {
     return {
       ok: true, obituary: obit_(), photos: photos_(),
       stories: rows_('story').reverse().map(function (s) {
-        return { id: s.id, name: s.name, relation: s.relation, story: s.story, date: s.date, approved: s.approved === 'yes', photoId: s.file };
+        return { id: s.id, name: s.name, relation: s.relation, story: s.story, date: s.date, approved: s.approved === 'yes', photoId: s.file, family: s.family === 'yes', order: order_(s.order) };
       })
     };
   },
@@ -86,8 +95,14 @@ var FAMILY = {
     var s = need_('story', b.id), name = clean_(b.name, 80), story = clean_(b.story, 20000);
     if (!name || !story) { throw new Error('A story needs a name and some words.'); }
     s.name = name; s.relation = clean_(b.relation, 100); s.story = story; s.approved = b.approved === true ? 'yes' : 'no';
+    /* An older copy of the page does not send these, so they are left alone. */
+    if (b.family !== undefined) { s.family = b.family === true ? 'yes' : ''; s.order = b.family === true ? order_(b.order) : ''; }
+    var old = s.file;
+    if (b.photo) { s.file = keep_(b.photo, 'story-' + s.id); } else if (b.removePhoto) { s.file = ''; }
+    tab_('story').getRange(1, 1, 1, TABS.story.head.length).setValues([TABS.story.head]);
     put_('story', s);
-    return { ok: true };
+    if (old && old !== s.file) { trash_(old); }
+    return { ok: true, photoId: s.file, family: s.family === 'yes', order: order_(s.order) };
   },
   deleteStory: function (b) { drop_('story', b.id); return { ok: true }; },
   addPhoto: function (b) {
@@ -200,6 +215,9 @@ function obit_() {
 }
 
 /* ---- small helpers ---- */
+/* Family with a number come first (1, 2, 3...), then other family, then everyone else. */
+function order_(v) { var n = parseInt(String(v || ''), 10); return n >= 1 && n <= 999 ? n : ''; }
+function rank_(s) { return s.family !== 'yes' ? 2000 : (order_(s.order) || 1000); }
 /* The leading ' makes Sheets keep words as words, never as a formula or a date. It is not shown. */
 function text_(v) { v = String(v || ''); return v ? "'" + v : ''; }
 function clean_(v, max) { return String(v === undefined || v === null ? '' : v).trim().slice(0, max); }

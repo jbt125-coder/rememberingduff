@@ -23,6 +23,6 @@ Press the cog at the top right and enter the passcode.
 
 - **Photos**: add several at once, write captions, change the order, delete.
 - **Obituary**: his name, dates, portrait, obituary and service details.
-- **Waiting** and **On the page**: approve, edit or remove stories.
+- **Waiting** and **On the page**: approve, edit or remove stories, add or change a story's photo, and check **Family member** to pin a story to the top. Family stories go by their number first, then newest first.
 
 To change how long each photo stays up, edit `SLIDE_SECONDS` in `index.html`.

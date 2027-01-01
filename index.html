@@ -99,6 +99,11 @@ footer{margin-top:70px;padding:0 0 46px;text-align:center}
 .edit img{display:block;max-width:100%;max-height:300px;border-radius:12px;margin-top:16px}
 .edit .d{font-size:15px;color:#3d666c;margin-top:14px}
 .edit textarea{min-height:150px}
+.check{display:flex;align-items:center;gap:12px;min-height:44px}
+.check input{width:26px;height:26px;margin:0;flex:none;accent-color:#1f5f68}
+.ord{margin-top:8px}
+.ord input[type=text]{width:110px}
+.fam{display:inline-block;margin-bottom:12px;padding:3px 12px;border-radius:999px;background:#fde9dc;font-size:15px;font-weight:600}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;align-items:center}
 #oObit{min-height:320px}
 #oService{min-height:110px}
@@ -360,6 +365,7 @@ var API_URL = "https://script.google.com/macros/s/AKfycbyydaa4ABJEK-vzY7J_Ls6Kur
     list.forEach(function (s) {
       var card = make("article", "story"), inn = make("div", "in"), t = make("div", "t serif cut", s.story), by, m, ph;
       if (s.photo) { ph = make("div", "ph"); card.appendChild(ph); }
+      if (s.family) { inn.appendChild(make("div", "fam", "Family")); }
       inn.appendChild(t);
       by = make("div", "by", s.name);
       by.appendChild(make("span", "", (s.relation ? s.relation + ", " : "") + s.date));
@@ -545,19 +551,31 @@ var API_URL = "https://script.google.com/macros/s/AKfycbyydaa4ABJEK-vzY7J_Ls6Kur
   }
   function drawAdmin(live) {
     var box = $("aList"), n = 0; box.textContent = "";
-    adminStories.forEach(function (s) {
+    function rank(s) { return !s.family ? 2000 : (s.order || 1000); }
+    adminStories.forEach(function (s, i) { s.n = i; });
+    (live ? adminStories.slice().sort(function (a, b) { return rank(a) - rank(b) || a.n - b.n; }) : adminStories).forEach(function (s) {
       if (s.approved !== live) { return; } n++;
-      var c = make("div", "edit"), row = make("div", "row"), nm, rel, st, im, b1, b2, b3;
+      var c = make("div", "edit"), row = make("div", "row"), nm, rel, st, im, fam, fl, ord, ol, tools, file, lab, rem, newPic = "", gone = false, k = "p" + s.id, b1, b2, b3;
       c.appendChild(make("div", "d", "Sent " + s.date));
-      if (s.photoId) {
-        im = make("img"); im.alt = "Photo from " + s.name; c.appendChild(im);
-        if (s.src) { im.src = s.src; } else { call({ action: "photo", pass: pass, id: s.id }, "", function (r) { if (r.ok) { s.src = r.data; im.src = r.data; } }); }
-      }
+      im = make("img", "hide"); im.id = k + "v"; im.alt = "Photo with this story"; c.appendChild(im);
+      tools = make("div", "pic");
+      file = make("input", "file"); file.type = "file"; file.accept = "image/*"; file.id = k + "f"; tools.appendChild(file);
+      lab = make("label", "btn soft small", s.photoId ? "Change photo" : "Add a photo"); lab.htmlFor = k + "f"; lab.id = k + "l"; tools.appendChild(lab);
+      rem = make("button", "btn del small" + (s.photoId ? "" : " hide"), "Remove photo"); rem.type = "button"; rem.id = k + "x"; tools.appendChild(rem);
+      c.appendChild(tools);
       nm = field(c, "Name", s.name, "input", 80); rel = field(c, "How they knew him", s.relation, "input", 100); st = field(c, "Story", s.story, "textarea", 20000);
+      fl = make("label", "check"); fam = make("input"); fam.type = "checkbox"; fam.checked = !!s.family; fam.onchange = function () { dirty = true; show(ol, fam.checked); };
+      fl.appendChild(fam); fl.appendChild(make("span", "", "Family member (pin to the top)")); c.appendChild(fl);
+      ol = make("label", "ord", "Order among family "); ol.appendChild(make("i", "", "(1 is first; leave blank to go by date)"));
+      ord = make("input"); ord.type = "text"; ord.inputMode = "numeric"; ord.maxLength = 3; ord.value = s.order || "";
+      ord.oninput = function () { ord.value = ord.value.replace(/[^0-9]/g, ""); dirty = true; };
+      ol.appendChild(ord); show(ol, fam.checked); c.appendChild(ol);
       function send(ok, words) {
         lock(true); note("Saving...");
-        call({ action: "saveStory", pass: pass, id: s.id, name: nm.value, relation: rel.value, story: st.value, approved: ok }, "", function (r) {
+        call({ action: "saveStory", pass: pass, id: s.id, name: nm.value, relation: rel.value, story: st.value, approved: ok, family: fam.checked, order: ord.value, photo: newPic, removePhoto: gone }, "", function (r) {
           lock(false); if (!r.ok) { note(r.error, true); return; }
+          if (r.order === undefined) { note("The words were saved, but the newest family and photo options need the new Google script. Please update it, then try again.", true); return; }
+          s.photoId = r.photoId; s.family = r.family; s.order = r.order; if (newPic) { s.src = newPic; } else if (gone) { s.src = ""; }
           s.name = nm.value.trim(); s.relation = rel.value.trim(); s.story = st.value.trim(); s.approved = ok; dirty = false;
           note(words); openTab(curTab);
         });
@@ -577,6 +595,9 @@ var API_URL = "https://script.google.com/macros/s/AKfycbyydaa4ABJEK-vzY7J_Ls6Kur
         });
       };
       row.appendChild(b1); row.appendChild(b2); row.appendChild(b3); c.appendChild(row); box.appendChild(c);
+      picker(k + "f", k + "v", k + "l", k + "x", "Add a photo", "aMsg", function (d) { newPic = d; gone = !d; dirty = true; });
+      if (s.src) { im.src = s.src; show(im, true); }
+      else if (s.photoId) { call({ action: "photo", pass: pass, id: s.id }, "", function (r) { if (r.ok) { s.src = r.data; if (!newPic && !gone) { im.src = r.data; show(im, true); } } }); }
     });
     if (!n) { box.appendChild(make("p", "note", live ? "No stories are on the page yet." : "Nothing is waiting for approval.")); }
   }
