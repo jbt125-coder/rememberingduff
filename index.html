@@ -661,17 +661,30 @@ var API_URL = "";
   /* ---- the whistle, made here so no sound file is needed ---- */
   var audio = null, muted = store("memMuted") === "1";
   function whistle(ctx) {
-    var t = ctx.currentTime + 0.02, end = t + 1.1, out = ctx.createGain(), trill = ctx.createGain(), pea = ctx.createOscillator(), shake = ctx.createGain(), bend = ctx.createGain();
-    out.gain.setValueAtTime(0, t); out.gain.linearRampToValueAtTime(0.75, t + 0.03);
-    out.gain.setValueAtTime(0.75, end - 0.12); out.gain.linearRampToValueAtTime(0, end);
-    trill.gain.value = 0.65; shake.gain.value = 0.35; bend.gain.value = 90;
-    pea.frequency.value = 32; pea.connect(shake); shake.connect(trill.gain); pea.connect(bend);
-    [[2350, 0.5], [2790, 0.38], [5140, 0.1]].forEach(function (n) {
+    var t = ctx.currentTime + 0.02, end = t + 0.95, rate = ctx.sampleRate, i;
+    var out = ctx.createGain(), mouth = ctx.createGain(), echo = ctx.createConvolver(), wet = ctx.createGain();
+    var air = ctx.createBufferSource(), band = ctx.createBiquadFilter(), breath = ctx.createGain(), drift = ctx.createBiquadFilter(), wobble = ctx.createGain();
+    var hiss = ctx.createBuffer(1, rate, rate), room = ctx.createBuffer(1, Math.round(rate * 0.7), rate), h = hiss.getChannelData(0), m = room.getChannelData(0);
+    for (i = 0; i < h.length; i++) { h[i] = Math.random() * 2 - 1; }
+    for (i = 0; i < m.length; i++) { m[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / m.length, 4); }
+    /* One clear note: swoop up, hold, drop away. */
+    function glide(param, k) {
+      param.setValueAtTime(1750 * k, t); param.exponentialRampToValueAtTime(2750 * k, t + 0.13);
+      param.linearRampToValueAtTime(2900 * k, end - 0.16); param.exponentialRampToValueAtTime(2050 * k, end);
+    }
+    mouth.gain.setValueAtTime(0, t); mouth.gain.linearRampToValueAtTime(0.45, t + 0.05); mouth.gain.linearRampToValueAtTime(0.75, t + 0.16);
+    mouth.gain.setValueAtTime(0.75, end - 0.16); mouth.gain.linearRampToValueAtTime(0, end);
+    air.buffer = hiss; drift.type = "lowpass"; drift.frequency.value = 7; wobble.gain.value = 900;
+    air.connect(drift); drift.connect(wobble);
+    [[1, 0.8], [2, 0.07], [3, 0.02]].forEach(function (n) {
       var o = ctx.createOscillator(), g = ctx.createGain();
-      o.frequency.setValueAtTime(n[0] * 0.88, t); o.frequency.linearRampToValueAtTime(n[0], t + 0.06);
-      bend.connect(o.frequency); g.gain.value = n[1]; o.connect(g); g.connect(trill); o.start(t); o.stop(end);
+      glide(o.frequency, n[0]); wobble.connect(o.frequency); g.gain.value = n[1];
+      o.connect(g); g.connect(mouth); o.start(t); o.stop(end);
     });
-    trill.connect(out); out.connect(ctx.destination); pea.start(t); pea.stop(end);
+    band.type = "bandpass"; band.Q.value = 3; glide(band.frequency, 1); breath.gain.value = 0.12;
+    air.connect(band); band.connect(breath); breath.connect(mouth); air.start(t); air.stop(end);
+    echo.buffer = room; wet.gain.value = 0.3; out.gain.value = 1.1;
+    mouth.connect(out); mouth.connect(echo); echo.connect(wet); wet.connect(out); out.connect(ctx.destination);
   }
   function blow() {
     if (!audio || muted || !$("admin").classList.contains("hide")) { return; }
