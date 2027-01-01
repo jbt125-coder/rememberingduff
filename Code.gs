@@ -14,7 +14,7 @@ var OBIT = {
 var LIMITS = { name: 120, born: 60, passed: 60, line: 200, obit: 20000, service: 3000 };
 var MAX_WAITING = 300;
 
-/* Run this once from the editor. It creates the tabs and the photo folder. */
+/* Run this once from the editor. It creates the sheet, its tabs and the photo folder. */
 function setup() {
   tab_('story'); tab_('photo'); tab_('obit'); folder_();
   if (!prop_('PASSCODE')) { throw new Error('Almost done: add PASSCODE under Project Settings > Script properties.'); }
@@ -154,8 +154,17 @@ function picture_(file) {
 function trash_(file) { try { DriveApp.getFileById(file).setTrashed(true); } catch (err) { console.error(err); } }
 
 /* ---- the sheet ---- */
+/* Uses the sheet this script belongs to. If it has none, setup makes one in Drive. */
+function book_() {
+  var b = SpreadsheetApp.getActiveSpreadsheet(), id = prop_('SHEET');
+  if (b) { return b; }
+  if (id) { return SpreadsheetApp.openById(id); }
+  b = SpreadsheetApp.create('Memorial page');
+  PropertiesService.getScriptProperties().setProperty('SHEET', b.getId());
+  return b;
+}
 function tab_(kind) {
-  var t = TABS[kind], book = SpreadsheetApp.getActiveSpreadsheet(), s = book.getSheetByName(t.name);
+  var t = TABS[kind], book = book_(), s = book.getSheetByName(t.name);
   if (!s) { s = book.insertSheet(t.name); s.getRange(1, 1, 1, t.head.length).setValues([t.head]); s.setFrozenRows(1); }
   return s;
 }

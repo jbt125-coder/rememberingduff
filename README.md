@@ -4,7 +4,7 @@
 
 ## Connect the page (one time)
 
-1. Make a new Google Sheet. Choose **Extensions > Apps Script**.
+1. Go to script.google.com and choose **New project**. (On a phone, use the browser, not the Sheets app. The script makes its own sheet, called "Memorial page".)
 2. Delete what is there, paste in all of `Code.gs`, and save.
 3. Open **Project Settings** (the cog on the left). Under **Script properties**, add a property named `PASSCODE` whose value is the family passcode. Never put the passcode in this repository, because anyone can read it.
 4. Go back to the editor, choose `setup` in the menu at the top, and press **Run**. Allow access when Google asks. Google may warn that the app is not verified; it is your own script, so choose **Advanced**, then continue.
