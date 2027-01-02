@@ -107,6 +107,7 @@ footer{margin-top:70px;padding:0 0 46px;text-align:center}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;align-items:center}
 #oObit{min-height:320px}
 #oService{min-height:110px}
+.look{margin-top:6px;padding:14px;border-radius:12px;background:#f1f7f6;white-space:pre-line;overflow-wrap:anywhere}
 .pad{padding-bottom:80px}
 #aMsg:not(:empty){position:sticky;bottom:14px;z-index:1;padding:12px 16px;border-radius:12px;background:#fff;box-shadow:0 2px 14px rgba(23,57,63,.25)}
 @media (min-width:560px){.tabs{grid-template-columns:repeat(4,1fr)}}
@@ -263,6 +264,10 @@ footer{margin-top:70px;padding:0 0 46px;text-align:center}
           <button type="button" class="btn del small hide" id="oPicX">Remove</button>
         </div>
         <label>Obituary<textarea id="oObit" maxlength="20000"></textarea></label>
+        <div class="row"><button type="button" class="btn soft small" id="oBold">Bold</button></div>
+        <p class="note">To make a name bold, highlight it above, then tap Bold. Tap Bold again to undo it. The ** marks will not show on the page.</p>
+        <p class="d">How it will look</p>
+        <div class="look serif" id="oLook"></div>
         <label>Service details <i>(optional)</i><textarea id="oService" maxlength="3000"></textarea></label>
         <div class="row"><button class="btn" type="submit" id="oGo">Save obituary</button></div>
       </form>
@@ -309,6 +314,14 @@ var API_URL = "https://script.google.com/macros/s/AKfycbyydaa4ABJEK-vzY7J_Ls6Kur
     x.send(body ? JSON.stringify(body) : null);
   }
 
+  /* Words between ** marks are shown in bold. */
+  function drawBold(box, text) {
+    box.textContent = "";
+    text.split(/\*\*([^*\n]+)\*\*/).forEach(function (part, i) {
+      if (part) { box.appendChild(i % 2 ? make("strong", "", part) : document.createTextNode(part)); }
+    });
+  }
+
   /* ---- the public page ---- */
   function drawObit(o) {
     obit = o;
@@ -316,7 +329,7 @@ var API_URL = "https://script.google.com/macros/s/AKfycbyydaa4ABJEK-vzY7J_Ls6Kur
     document.title = "Remembering " + o.name;
     $("dates").textContent = o.passed ? (o.born ? o.born + " \u2013 " + o.passed : o.passed) : (o.born ? "Born " + o.born : "");
     $("line").textContent = o.line; show($("line"), !!o.line);
-    $("obit").textContent = o.obit;
+    drawBold($("obit"), o.obit);
     $("serviceText").textContent = o.service; show($("service"), !!o.service);
     if (!o.photo) { setPortrait(""); return; }
     if (store("memPhotoId") === o.photo && store("memPhoto")) { setPortrait(store("memPhoto")); return; }
@@ -524,7 +537,7 @@ var API_URL = "https://script.google.com/macros/s/AKfycbyydaa4ABJEK-vzY7J_Ls6Kur
   function fillObit(o) {
     drawObit(o);
     $("oName").value = o.name; $("oBorn").value = o.born; $("oPassed").value = o.passed; $("oLine").value = o.line;
-    $("oObit").value = o.obit; $("oService").value = o.service;
+    $("oObit").value = o.obit; drawBold($("oLook"), o.obit); $("oService").value = o.service;
     mainPic = ""; mainRemoved = false; dirty = false;
     pic("oPrev", "oPicL", "oPicX", o.photo ? mainSrc : "", "Add his photo");
     if (o.photo && !mainSrc) { $("oPicL").textContent = "Change photo"; show($("oPicX"), true); }
@@ -666,7 +679,20 @@ var API_URL = "https://script.google.com/macros/s/AKfycbyydaa4ABJEK-vzY7J_Ls6Kur
     }
     next();
   };
-  $("oForm").oninput = function () { dirty = true; };
+  $("oForm").oninput = function () { dirty = true; drawBold($("oLook"), $("oObit").value); };
+  $("oBold").onmousedown = function (e) { e.preventDefault(); }; /* keeps the words highlighted */
+  $("oBold").onclick = function () {
+    var box = $("oObit"), v = box.value, a = box.selectionStart, b = box.selectionEnd, words, out;
+    while (a < b && /\s/.test(v.charAt(a))) { a++; }
+    while (b > a && /\s/.test(v.charAt(b - 1))) { b--; }
+    if (a === b) { note("Highlight a name in the obituary first, then tap Bold.", true); return; }
+    if (v.slice(a - 2, a) === "**" && v.slice(b, b + 2) === "**") { a -= 2; b += 2; }
+    words = v.slice(a, b);
+    out = words.indexOf("**") >= 0 ? words.replace(/\*\*/g, "") : words.replace(/[^\n]+/g, function (l) { return l.trim() ? "**" + l.trim() + "**" : l; });
+    box.value = v.slice(0, a) + out + v.slice(b);
+    box.focus(); box.setSelectionRange(a, a + out.length);
+    dirty = true; drawBold($("oLook"), box.value); note("");
+  };
   $("oForm").onsubmit = function (e) {
     e.preventDefault(); $("oGo").disabled = true; note("Saving...");
     call({ action: "saveObit", pass: pass, photo: mainPic, removePhoto: mainRemoved, obituary: {
