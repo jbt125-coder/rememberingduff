@@ -22,6 +22,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 
 .shore{position:relative;height:370px;overflow:hidden;background:#f7c4ab}
 .shore > svg{position:absolute;left:50%;bottom:0;width:1200px;height:370px;margin-left:-600px;display:block}
+.gulls path{transform-box:fill-box;transform-origin:center;animation:glide 6s ease-in-out infinite}
+.gulls path:nth-child(2){animation-duration:7s;animation-delay:-2s}
+.gulls path:nth-child(3){animation-duration:5.4s;animation-delay:-3.5s}
+.gulls path:nth-child(4){animation-duration:6.6s;animation-delay:-5s}
+@keyframes glide{0%,100%{transform:translate(-5px,4px) rotate(-5deg)}25%{transform:translate(1px,-4px) rotate(2deg) scaleY(.7)}50%{transform:translate(7px,-6px) rotate(6deg)}75%{transform:translate(2px,3px) rotate(-1deg) scaleY(1.25)}}
 .portrait{position:absolute;left:50%;top:54px;width:224px;height:224px;margin-left:-112px;border-radius:50%;border:5px solid #fff6e6;object-fit:cover;background:#fff1d6;box-shadow:0 0 60px 18px rgba(255,240,205,.75)}
 .swim{position:absolute;left:0;top:0;right:0;bottom:0;overflow:hidden;pointer-events:none}
 .swimmer{overflow:visible;position:absolute;left:0;width:72px;height:36px;will-change:transform;-webkit-transform:translate3d(-120px,0,0);transform:translate3d(-120px,0,0)}
@@ -31,7 +36,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .tweet:after{content:"";position:absolute;right:-13px;top:9px;border:7px solid transparent;border-left-color:#fff;border-right-width:0;border-left-width:14px}
 .tweet.on{opacity:1;-webkit-transform:none;transform:none}
 .head{text-align:center;padding-top:26px}
-h1{font-size:37px}
+h1{font-size:10vw;font-weight:700;white-space:nowrap;margin:0 -14px 8px}
+.head h2{font-size:min(7.4vw,30px)}
 .dates{margin:10px 0 0;font-size:18px;color:#3d666c}
 .line{margin:12px 0 0;font-size:20px;font-style:italic}
 .btn{display:inline-block;border:0;border-radius:999px;background:#1f5f68;color:#fff;padding:14px 28px;min-height:50px;font-weight:600;text-decoration:none}
@@ -111,8 +117,9 @@ footer{margin-top:70px;padding:0 0 46px;text-align:center}
 .pad{padding-bottom:80px}
 #aMsg:not(:empty){position:sticky;bottom:14px;z-index:1;padding:12px 16px;border-radius:12px;background:#fff;box-shadow:0 2px 14px rgba(23,57,63,.25)}
 @media (min-width:560px){.tabs{grid-template-columns:repeat(4,1fr)}}
-@media (min-width:700px){h1{font-size:50px}.shore,.shore > svg{height:420px}.portrait{top:66px;width:248px;height:248px;margin-left:-124px}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.frame img{transition:none}}
+@media (min-width:560px){h1{font-size:62px}}
+@media (min-width:700px){h1{font-size:70px}.head h2{font-size:40px}.shore,.shore > svg{height:420px}.portrait{top:66px;width:248px;height:248px;margin-left:-124px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.frame img{transition:none}.gulls path{animation:none}}
 </style>
 </head>
 <body>
@@ -127,7 +134,7 @@ footer{margin-top:70px;padding:0 0 46px;text-align:center}
     <rect width="1200" height="240" fill="url(#sky)"/>
     <circle cx="600" cy="225" r="230" fill="url(#glow)"/>
     <circle id="sun" cx="600" cy="225" r="84" fill="#fff0c4"/>
-    <g fill="none" stroke="#3b6a71" stroke-width="3" stroke-linecap="round">
+    <g class="gulls" fill="none" stroke="#3b6a71" stroke-width="3" stroke-linecap="round">
       <path d="M428 72q13-11 22 0q9-11 22 0"/><path d="M476 54q11-9 19 0q8-9 19 0"/><path d="M518 40q9-8 16 0q7-8 16 0"/><path d="M556 30q8-7 13 0q6-7 13 0"/>
     </g>
     <rect y="235" width="1200" height="135" fill="url(#sea)"/>
@@ -171,7 +178,8 @@ footer{margin-top:70px;padding:0 0 46px;text-align:center}
 
 <main class="wrap">
   <header class="head">
-    <h1 id="name">David Anthony Tyler III</h1>
+    <h1>Remembering Duff</h1>
+    <h2 id="name">David Anthony Tyler III</h2>
     <p class="dates" id="dates"></p>
     <p class="line serif hide" id="line"></p>
   </header>
