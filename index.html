@@ -299,7 +299,21 @@ var API_URL = "https://script.google.com/macros/s/AKfycbyydaa4ABJEK-vzY7J_Ls6Kur
   function newId() { var s = "", i; for (i = 0; i < 20; i++) { s += "abcdefghijklmnopqrstuvwxyz0123456789".charAt(Math.floor(Math.random() * 36)); } return s; }
   function say(el, text, bad) { el.textContent = text || ""; el.className = bad ? "msg bad" : "msg"; }
 
-  function call(body, query, done) {
+  /* When many people use the page at once Google turns some requests away, so each one is tried again
+     after a short, uneven wait. Repeats are safe: the script knows a story or photo by its id. */
+  function pause(tries) { return Math.min(15000, 2000 * Math.pow(1.6, tries)) * (0.5 + Math.random()); }
+  function call(body, query, done, again) {
+    var began = Date.now(), tries = 0, keep = body && body.action === "submit" ? 360000 : 75000;
+    (function go() {
+      callOnce(body, query, function (r) {
+        var wait = pause(tries);
+        if (!r.retry || navigator.onLine === false || Date.now() - began + wait > keep) { done(r); return; }
+        tries++; if (again) { again(); }
+        setTimeout(go, wait);
+      });
+    }());
+  }
+  function callOnce(body, query, done) {
     if (!API_URL) { done({ ok: false, error: "This page is not connected to its Google Sheet yet." }); return; }
     var x = new XMLHttpRequest(), over = false;
     function end(r) { if (!over) { over = true; done(r); } }
@@ -308,9 +322,10 @@ var API_URL = "https://script.google.com/macros/s/AKfycbyydaa4ABJEK-vzY7J_Ls6Kur
     if (body) { x.setRequestHeader("Content-Type", "text/plain;charset=utf-8"); }
     x.onload = function () {
       var r; try { r = JSON.parse(x.responseText); } catch (e) { r = null; }
-      end(r || { ok: false, error: "The page could not reach its Google Sheet. Please try again." });
+      if (r && !r.ok && /^The page is busy/.test(r.error)) { r.retry = true; }
+      end(r || { ok: false, retry: true, error: "The page could not reach its Google Sheet. Please try again." });
     };
-    x.onerror = x.ontimeout = function () { end({ ok: false, error: "No connection. Please check your signal and try again." }); };
+    x.onerror = x.ontimeout = function () { end({ ok: false, retry: true, error: "No connection. Please check your signal and try again." }); };
     x.send(body ? JSON.stringify(body) : null);
   }
 
@@ -399,7 +414,7 @@ var API_URL = "https://script.google.com/macros/s/AKfycbyydaa4ABJEK-vzY7J_Ls6Kur
     call(null, "?t=" + new Date().getTime(), function (r) {
       if (r.ok) { drawObit(r.obituary); drawStories(r.stories); drawSlides(r.photos); store("memPage", JSON.stringify({ obituary: r.obituary, stories: r.stories, photos: r.photos })); return; }
       if (!saved) { drawObit(FALLBACK); $("storyNote").textContent = API_URL ? "Stories could not load. Please refresh the page to try again." : "Stories will open here soon."; }
-    });
+    }, function () { if (!saved) { $("storyNote").textContent = "Lots of people may be visiting right now. Still loading stories..."; } });
   }
 
   /* ---- the changing photo ---- */
@@ -509,7 +524,7 @@ var API_URL = "https://script.google.com/macros/s/AKfycbyydaa4ABJEK-vzY7J_Ls6Kur
       say($("fMsg"), ""); store("memDraft", null); storyId = newId(); storyPic = ""; $("fStory").value = "";
       pic("fPrev", "fPicL", "fPicX", "", "Add a photo");
       show($("form"), false); show($("thanks"), true); $("thanks").scrollIntoView({ block: "center" });
-    });
+    }, function () { say($("fMsg"), "Lots of people may be sharing right now. Still sending your story. Please keep this page open..."); });
   };
   $("again").onclick = function () { show($("thanks"), false); show($("form"), true); };
 
