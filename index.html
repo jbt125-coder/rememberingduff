@@ -52,7 +52,10 @@ h1{font-size:10vw;font-weight:700;white-space:nowrap;margin:0 -14px 8px}
 .frame{position:relative;height:min(76vw,440px);border-radius:18px;overflow:hidden;background:#e3efee}
 .frame img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity 1s}
 .frame img.on{opacity:1}
-#slideCap{margin:12px 0 0;text-align:center;font-size:18px;font-style:italic;overflow-wrap:anywhere}
+#slideCap{display:grid;margin:12px 0 0;text-align:center;font-size:18px;font-style:italic;overflow-wrap:anywhere}
+/* Every caption sits in the same spot, unseen until its turn, so the space always fits the longest one. */
+#slideCap span{grid-area:1/1;min-width:0;visibility:hidden}
+#slideCap span.on{visibility:visible}
 .turn{display:flex;justify-content:center;align-items:center;gap:6px;margin-top:6px}
 .turn button{border:0;background:none;color:#1f5f68;min-width:48px;min-height:44px;padding:8px 12px;font-size:16px;font-weight:600}
 .cog{position:absolute;z-index:1;right:12px;top:calc(12px + env(safe-area-inset-top));width:44px;height:44px;padding:10px;border:0;border-radius:50%;background:rgba(255,255,255,.55);color:#17393f}
@@ -187,7 +190,7 @@ footer{margin-top:70px;padding:0 0 46px;text-align:center}
   </header>
   <div id="slides" class="hide" role="group" aria-label="Photos">
     <div class="frame" id="frame"></div>
-    <p class="serif hide" id="slideCap"></p>
+    <div class="serif hide" id="slideCap"></div>
     <div class="turn" id="turn">
       <button type="button" id="sPrev">Back</button>
       <button type="button" id="sPause">Pause</button>
@@ -444,7 +447,9 @@ var API_URL = "https://script.google.com/macros/s/AKfycbyydaa4ABJEK-vzY7J_Ls6Kur
     list = list || [];
     if (JSON.stringify(list) === JSON.stringify(slides)) { return; }
     slides = list; at = -1; turnNo++; clearTimeout(timer);
-    $("frame").textContent = ""; $("slideCap").textContent = ""; show($("slideCap"), false);
+    $("frame").textContent = ""; $("slideCap").textContent = "";
+    slides.forEach(function (s) { $("slideCap").appendChild(make("span", "", s.caption)); });
+    show($("slideCap"), slides.some(function (s) { return s.caption; }));
     show($("slides"), !!slides.length); show($("turn"), slides.length > 1);
     if (slides.length) { showSlide(0, 1, 0); }
   }
@@ -477,7 +482,7 @@ var API_URL = "https://script.google.com/macros/s/AKfycbyydaa4ABJEK-vzY7J_Ls6Kur
           o.className = ""; o.alt = "";
           setTimeout(function () { if (o.parentNode) { o.parentNode.removeChild(o); } }, 1100);
         });
-        $("slideCap").textContent = s.caption; show($("slideCap"), !!s.caption);
+        [].forEach.call($("slideCap").children, function (c, k) { c.className = k === i ? "on" : ""; });
         if (n > 1) { getPic(slides[(i + 1) % n].id, function () {}); }
         wait();
       };
