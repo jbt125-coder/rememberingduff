@@ -26,7 +26,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .gulls path:nth-child(2){animation-duration:7s;animation-delay:-2s}
 .gulls path:nth-child(3){animation-duration:5.4s;animation-delay:-3.5s}
 .gulls path:nth-child(4){animation-duration:6.6s;animation-delay:-5s}
-@keyframes glide{0%,100%{transform:translate(-5px,4px) rotate(-5deg)}25%{transform:translate(1px,-4px) rotate(2deg) scaleY(.7)}50%{transform:translate(7px,-6px) rotate(6deg)}75%{transform:translate(2px,3px) rotate(-1deg) scaleY(1.25)}}
+@keyframes glide{0%,100%{transform:translateY(4px) rotate(-4deg)}25%{transform:translateY(-3px) rotate(1deg) scaleY(.7)}50%{transform:translateY(-6px) rotate(4deg)}75%{transform:translateY(2px) scaleY(1.25)}}
+.gulls{animation:sway 9s ease-in-out infinite alternate}
+@keyframes sway{from{transform:translateX(-8px)}to{transform:translateX(8px)}}
 .portrait{position:absolute;left:50%;top:54px;width:224px;height:224px;margin-left:-112px;border-radius:50%;border:5px solid #fff6e6;object-fit:cover;background:#fff1d6;box-shadow:0 0 60px 18px rgba(255,240,205,.75)}
 .swim{position:absolute;left:0;top:0;right:0;bottom:0;overflow:hidden;pointer-events:none}
 .swimmer{overflow:visible;position:absolute;left:0;width:72px;height:36px;will-change:transform;-webkit-transform:translate3d(-120px,0,0);transform:translate3d(-120px,0,0)}
@@ -119,7 +121,7 @@ footer{margin-top:70px;padding:0 0 46px;text-align:center}
 @media (min-width:560px){.tabs{grid-template-columns:repeat(4,1fr)}}
 @media (min-width:560px){h1{font-size:62px}}
 @media (min-width:700px){h1{font-size:70px}.head h2{font-size:40px}.shore,.shore > svg{height:420px}.portrait{top:66px;width:248px;height:248px;margin-left:-124px}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.frame img{transition:none}.gulls path{animation:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.frame img{transition:none}.gulls,.gulls path{animation:none}}
 </style>
 </head>
 <body>
